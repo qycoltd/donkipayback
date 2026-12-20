@@ -413,15 +413,30 @@ export default function CouponsPage() {
                     <span className="block text-[17px] font-extrabold text-[#111827]">
                       {item.name}
                     </span>
-                    <span className="mt-0.5 block text-[15px] font-medium text-[#1F2937] break-keep">
-                      {item.storesLabel}
+                    {item.tileBenefits ? (
+                      <span className="mt-0.5 flex flex-col gap-0.5">
+                        {item.tileBenefits.map((benefit) => (
+                          <span
+                            key={benefit}
+                            className={`block text-[14px] font-extrabold leading-snug break-keep ${item.accent.pillText}`}
+                          >
+                            {benefit}
+                          </span>
+                        ))}
+                      </span>
+                    ) : (
+                      <span className="mt-0.5 block text-[15px] font-medium text-[#1F2937] break-keep">
+                        {item.storesLabel}
+                      </span>
+                    )}
+                  </span>
+                  {item.tileBenefits ? null : (
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-1 text-[13px] font-extrabold ${item.accent.pillBg} ${item.accent.pillText}`}
+                    >
+                      {item.pill}
                     </span>
-                  </span>
-                  <span
-                    className={`shrink-0 rounded-full px-2.5 py-1 text-[13px] font-extrabold ${item.accent.pillBg} ${item.accent.pillText}`}
-                  >
-                    {item.pill}
-                  </span>
+                  )}
                 </button>
               );
             })}
