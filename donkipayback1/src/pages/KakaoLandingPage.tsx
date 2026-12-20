@@ -1,12 +1,22 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { KAKAO_CHANNEL_ADD_URL } from "../config/naverWcs.ts";
+import {
+  BENEFIT_STANDARD_DATE,
+  COUPON_CHECKOUT_NOTE,
+  COUPON_ONLY_NOTE,
+  DONKI_COUPON_CONDITIONS,
+  DUTY_FREE_COPY,
+  PAYBACK_2_EXCEPTIONS,
+  PAYBACK_5_CONDITIONS,
+  PAYOUT_COPY,
+} from "../data/benefitCopy";
 
 const KAKAO_CHAT_URL = "https://pf.kakao.com/_VITdX/chat";
 
 const PAGE_TITLE = "일본 쇼핑, 쿠폰 받고 페이백까지 | 돈키페이백";
 const PAGE_DESCRIPTION =
-  "드럭스토어 5% · 다이마루·킨테츠 2% 현금 페이백. 카카오 채널을 추가하고 쿠폰을 받은 뒤, 영수증을 보내 페이백을 신청하세요.";
+  "드럭스토어·에디온 5% · 다이마루·마쓰자카야·킨테츠 2% 페이백. 카카오 채널을 추가하고 쿠폰을 받은 뒤, 영수증을 보내 페이백을 신청하세요.";
 
 const CTA_CLASS =
   "flex w-full items-center justify-center gap-2 rounded-2xl border border-[rgba(250,200,0,0.45)] bg-[#FEE500] px-3 py-4 text-base font-extrabold tracking-[-0.03em] text-[#191919] shadow-[0_8px_24px_rgba(0,0,0,0.08)] break-keep transition-transform active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#191919] [@media(hover:hover)]:hover:-translate-y-0.5";
@@ -14,7 +24,7 @@ const CTA_CLASS =
 const benefits: { store: string; benefit: "5" | "2" | "coupon" }[] = [
   { store: "고쿠민 · 선드럭\n코스모스 · 스기", benefit: "5" },
   { store: "에디온", benefit: "5" },
-  { store: "다이마루 · 킨테츠", benefit: "2" },
+  { store: "다이마루 · 마쓰자카야\n킨테츠", benefit: "2" },
   { store: "돈키호테 · 빅카메라", benefit: "coupon" },
 ];
 
@@ -25,19 +35,21 @@ const steps = [
   },
   {
     title: "매장 계산대에서 쿠폰 바코드 보여주고 결제",
-    body: "채널 쿠폰(바코드)을 직원에게 보여 준 뒤 결제해요. 할인이 안 되어도, 페이백을 받으려면 우리 쿠폰으로 스캔·결제해야 해요.",
+    body: "계산 전에 쿠폰 바코드를 직원에게 보여 준 뒤 결제해요. 할인이 안 되어도, 페이백을 받으려면 우리 쿠폰으로 스캔·결제해야 해요.",
   },
   {
     title: "영수증 사진을 채널로 보내면 확인 후 페이백",
-    body: "페이백 대상 매장은 영수증 사진(매장·날짜·금액이 보이게)을 채널 채팅에 보내 주세요. 확인이 끝나면 영업일 기준 5일 안에 카카오페이로 입금돼요. 엔화 수령은 오사카 다이마루 3층 고객센터만 가능해요.",
+    body: `페이백 대상 매장은 영수증 사진(매장·날짜·금액이 보이게)을 채널 채팅에 보내 주세요. ${PAYOUT_COPY}. 엔화 수령은 오사카 다이마루 3층 고객센터만 가능해요.`,
   },
 ];
 
 const notes = [
   "채널을 추가한 분께 드리는 쿠폰이에요.",
-  "면세 구매에만 쓰는 쿠폰이 있어요.",
+  DUTY_FREE_COPY,
+  PAYBACK_5_CONDITIONS,
   "다른 쿠폰과 함께 쓸 수 없는 경우가 있어요.",
-  "일부 브랜드·상품은 제외될 수 있어요. 쿠폰마다 조건이 다를 수 있어요.",
+  `백화점 2% 페이백 예외: ${PAYBACK_2_EXCEPTIONS}`,
+  COUPON_CHECKOUT_NOTE,
 ];
 
 function KakaoMark() {
@@ -146,9 +158,9 @@ export default function KakaoLandingPage() {
             <span className="text-[#1d4ed8]">쿠폰 받고 페이백까지</span>
           </h1>
           <p className="text-[15px] font-medium leading-[1.55] text-[#374151] break-keep">
-            드럭스토어 5% · 다이마루·킨테츠 2% 현금 페이백
+            드럭스토어·에디온 5% · 다이마루·마쓰자카야·킨테츠 2% 페이백
             <span className="mt-1.5 block text-[13.5px] font-normal text-[#6b7280]">
-              돈키호테·빅카메라는 쿠폰 할인만 적용돼요.
+              {BENEFIT_STANDARD_DATE} · 돈키호테·빅카메라는 {COUPON_ONLY_NOTE}
             </span>
           </p>
         </div>
@@ -172,7 +184,9 @@ export default function KakaoLandingPage() {
         </div>
 
         <section className="px-5 pt-[22px]">
-          <h2 className="mb-3 text-[17px] font-extrabold tracking-[-0.03em]">매장별 혜택</h2>
+          <h2 className="mb-3 text-[17px] font-extrabold tracking-[-0.03em]">
+            매장별 혜택 · {BENEFIT_STANDARD_DATE}
+          </h2>
           <table className="w-full border-collapse text-[13.5px] break-keep">
             <thead>
               <tr>
@@ -202,7 +216,13 @@ export default function KakaoLandingPage() {
             </tbody>
           </table>
           <p className="mt-2.5 text-xs leading-[1.55] text-[#6b7280] break-keep">
-            다이마루는 후쿠오카점 제외. 일부 매장·층·브랜드는 안 될 수 있어요. 루이비통·코치는 페이백 제외예요.
+            5% 페이백 조건: {PAYBACK_5_CONDITIONS}. 돈키호테는 {DONKI_COUPON_CONDITIONS}.
+          </p>
+          <p className="mt-1.5 text-xs leading-[1.55] font-medium text-[#9a3412] break-keep">
+            백화점 2% 페이백 예외: {PAYBACK_2_EXCEPTIONS}
+          </p>
+          <p className="mt-1.5 text-xs leading-[1.55] text-[#6b7280] break-keep">
+            {DUTY_FREE_COPY}
           </p>
         </section>
 
@@ -269,6 +289,9 @@ export default function KakaoLandingPage() {
           <p className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1">
             <Link to="/" className="text-[#4b5563]">
               홈
+            </Link>
+            <Link to="/coupons" className="text-[#4b5563]">
+              전체 쿠폰
             </Link>
             <Link to="/drugstore" className="text-[#4b5563]">
               드럭스토어 쿠폰

@@ -1,0 +1,34 @@
+export const BENEFIT_STANDARD_DATE = "2026.12.20 기준";
+
+export const PAYOUT_COPY =
+  "확인 후 영업일 기준 5일 이내 카카오페이로 지급해 드립니다";
+
+export const DUTY_FREE_COPY =
+  "면세는 출국 시 공항 키오스크 면세 환급 방식이며, 세전 5,000엔 이상 구매 시 적용됩니다.";
+
+export const LEGACY_TAX_FREE_NOTE =
+  "쿠폰 이미지에 적힌 매장 내 면세·TAX FREE 안내는 구 기준일 수 있습니다. 현재 면세는 출국 시 공항 키오스크 면세 환급 방식이며, 세전 5,000엔 이상입니다.";
+
+export const COUPON_CHECKOUT_NOTE =
+  "계산 전에 쿠폰 바코드를 직원에게 보여 주세요. 쿠폰 유효기간은 각 쿠폰 이미지에 표시된 날짜를 확인해 주세요.";
+
+export const DONKI_COUPON_URL =
+  "https://japanportal.donki-global.com/coupon/?ptcd=0136000004";
+
+export const PAYBACK_5_STORES =
+  "드럭스토어(고쿠민·선드럭·코스모스·스기), 에디온";
+
+export const PAYBACK_5_CONDITIONS =
+  "영수증 1장 세전 5,500엔 이상 면세 구매 기준, 소비세 제외 금액 기준, 카카오페이 5영업일 내 지급";
+
+export const PAYBACK_2_STORES = "다이마루·마쓰자카야·킨테츠 백화점";
+
+export const PAYBACK_2_EXCEPTIONS =
+  "후쿠오카 다이마루 제외, 마쓰자카야는 나고야점·우에노점만 적용, 명품 부티크 및 일부 층·브랜드 제외(계산 전 직원 확인 필수)";
+
+export const COUPON_ONLY_STORES = "돈키호테, 빅카메라";
+
+export const DONKI_COUPON_CONDITIONS =
+  "세금 포함 11,000엔 이상 5% · 33,000엔 이상 7%";
+
+export const COUPON_ONLY_NOTE = "쿠폰 즉시 할인 전용 (별도 페이백 없음)";

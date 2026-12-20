@@ -40,7 +40,8 @@ export const KAKAO_CHAT_OPEN_URL = "https://pf.kakao.com/_VITdX/chat";
 
 /**
  * 채널 이동 CTA가 공통으로 쓰는 카카오 노란 배경 클래스.
- * 히어로, 하단 고정 바, 플로팅 버튼에 있고, 문의·푸터 글자 링크에는 없습니다.
+ * /kakao 채널 추가 버튼은 custom001이고, 노란 채팅 열기 버튼이 있으면 custom002입니다.
+ * 문의·푸터 글자 링크에는 전환을 보내지 않습니다.
  */
 export const KAKAO_CHAT_CTA_CLASS = "bg-[#FEE500]";
 
