@@ -29,7 +29,7 @@ export interface CouponCategory {
   stores: CouponStore[];
 }
 
-export const KAKAO_PAYBACK_URL = "https://pf.kakao.com/_VITdX";
+export const KAKAO_PAYBACK_URL = "https://pf.kakao.com/_VITdX/chat";
 
 export const DUTY_FREE_PAGE_NOTICE =
   "※ 면세 안내(2026.12.20 기준): 이미지 내 '면세 10%'는 매장 내 즉시 차감이 아닌 출국 시 공항 키오스크 면세 환급(세전 5,000엔 이상) 기준으로 적용됩니다.";
