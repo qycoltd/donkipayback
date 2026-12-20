@@ -19,6 +19,7 @@ export interface CouponCategory {
   name: string;
   storesLabel: string;
   pill: string;
+  tileBenefits?: string[];
   accent: {
     badge: string;
     pillBg: string;
@@ -128,6 +129,10 @@ export const couponCategories: CouponCategory[] = [
     name: "가전",
     storesLabel: "에디온 · 빅카메라",
     pill: "에디온 5%",
+    tileBenefits: [
+      "에디온 쿠폰 5~7% · 페이백 5%",
+      "빅카메라 쿠폰 3~7% · 페이백 없음",
+    ],
     accent: {
       badge: "bg-[#1D4ED8]",
       pillBg: "bg-[#DBEAFE]",
