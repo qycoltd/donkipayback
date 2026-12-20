@@ -12,6 +12,9 @@ export const LEGACY_TAX_FREE_NOTE =
 export const COUPON_CHECKOUT_NOTE =
   "계산 전에 쿠폰 바코드를 직원에게 보여 주세요. 쿠폰 유효기간은 각 쿠폰 이미지에 표시된 날짜를 확인해 주세요.";
 
+// Keep this URL exactly as-is. The official coupon page reads ptcd from the
+// first query value only, so extra params such as lang=ko break the partner code.
+// Korean UI is selected automatically from the phone browser language.
 export const DONKI_COUPON_URL =
   "https://japanportal.donki-global.com/coupon/?ptcd=0136000004";
 
