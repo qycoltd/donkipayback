@@ -272,8 +272,6 @@ function StoreCouponView({
         </button>
         <a
           href={KAKAO_PAYBACK_URL}
-          target="_blank"
-          rel="noopener noreferrer"
           className="mt-3 block text-center text-[16px] font-bold text-[#1D4ED8] underline underline-offset-2"
         >
           페이백 신청은 결제 후 카카오톡에서
@@ -433,8 +431,6 @@ export default function CouponsPage() {
         <section className="mt-4">
           <a
             href={KAKAO_PAYBACK_URL}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex w-full items-center justify-center rounded-xl bg-[#0F172A] px-4 py-3 text-[17px] font-extrabold text-white"
           >
             영수증 보내고 페이백 신청
