@@ -1,54 +1,51 @@
-import { useState } from 'react';
-import { CouponBrand } from '../data/couponData';
+import { CouponBrand } from "../data/couponData";
+import { LEGACY_TAX_FREE_NOTE } from "../data/benefitCopy";
 
 interface Props {
   brand: CouponBrand;
 }
 
 export default function CouponCard({ brand }: Props) {
-  const [isOpen, setIsOpen] = useState(false);
-
   return (
-    <div className="mb-6 border border-gray-200 rounded-xl overflow-hidden bg-white">
-      <button 
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center p-4 focus:outline-none active:bg-gray-50 transition-colors"
-      >
-        <div className="w-20 h-20 sm:w-24 sm:h-24 bg-gray-100 rounded-lg overflow-hidden shrink-0">
-          <img 
-            src={brand.squareImage} 
-            alt={brand.name} 
-            className="w-full h-full object-cover"
+    <article className="mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
+      <div className="flex items-center p-4">
+        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-gray-100 sm:h-24 sm:w-24">
+          <img
+            src={brand.squareImage}
+            alt={brand.name}
+            className="h-full w-full object-cover"
             referrerPolicy="no-referrer"
           />
         </div>
         <div className="ml-4 flex-1 text-left">
           <h3 className="text-lg font-bold text-gray-900">{brand.name} 쿠폰</h3>
-          <p className="text-sm text-gray-500 mt-1">{isOpen ? '접기 ▲' : '쿠폰 보기 ▼'}</p>
+          <p className="mt-1 text-sm text-gray-500">계산 전에 바코드를 보여 주세요</p>
         </div>
-      </button>
+      </div>
 
-      {isOpen && (
-        <div className="border-t border-gray-200 bg-gray-50 p-4 flex flex-col items-center">
-          <button 
-            onClick={() => setIsOpen(false)}
-            className="mb-4 px-5 py-2 bg-white border border-gray-300 rounded-full text-sm font-medium text-gray-700 shadow-sm active:bg-gray-100 transition-colors"
-          >
-            쿠폰 닫기 ▲
-          </button>
-          <div className="w-full max-w-md flex flex-col gap-2">
-            {brand.couponImages.map((imgSrc, index) => (
-              <img 
-                key={index}
-                src={imgSrc} 
-                alt={`${brand.name} 쿠폰 상세 ${index + 1}`} 
-                className="w-full h-auto rounded-lg shadow-sm"
-                referrerPolicy="no-referrer"
-              />
-            ))}
-          </div>
+      <div className="flex flex-col items-center border-t border-gray-200 bg-gray-50 p-4">
+        {brand.legacyTaxFreeWording && (
+          <p className="mb-3 w-full max-w-md rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900 break-keep">
+            {LEGACY_TAX_FREE_NOTE}
+          </p>
+        )}
+        {brand.storePaymentLogoNote && (
+          <p className="mb-3 w-full max-w-md rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs leading-relaxed text-gray-600 break-keep">
+            페이백은 카카오페이로만 지급합니다. 쿠폰 이미지의 결제 수단 안내는 매장 결제용입니다.
+          </p>
+        )}
+        <div className="flex w-full max-w-md flex-col gap-2">
+          {brand.couponImages.map((imgSrc, index) => (
+            <img
+              key={index}
+              src={imgSrc}
+              alt={`${brand.name} 쿠폰 바코드 ${index + 1}`}
+              className="h-auto w-full rounded-lg shadow-sm"
+              referrerPolicy="no-referrer"
+            />
+          ))}
         </div>
-      )}
-    </div>
+      </div>
+    </article>
   );
 }

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  MessageCircle, 
   Ticket, 
   ShoppingBag, 
   Send, 
@@ -11,7 +10,6 @@ import {
   MonitorSmartphone, 
   ShieldCheck, 
   Clock, 
-  CreditCard,
   CheckCircle2,
   ChevronRight,
   ChevronDown,
@@ -19,39 +17,12 @@ import {
   Cloud,
   Camera,
   Map,
-  UserX
+  UserX,
+  Store
 } from 'lucide-react';
-
-const KAKAO_CHANNEL_URL = "https://pf.kakao.com/_VITdX/chat";
-
-function KakaoCTA({ className = "", size = "default", dominant = false }: { className?: string, size?: "default" | "large", dominant?: boolean }) {
-  const baseStyle = "inline-flex items-center justify-center gap-2 bg-[#FEE500] text-[#191919] font-bold transition-all active:scale-[0.98]";
-  const sizeStyle = size === "large" 
-    ? "px-7 py-4 sm:px-10 sm:py-5 rounded-2xl sm:rounded-[1.25rem] text-base sm:text-lg" 
-    : "px-5 py-3 sm:px-6 sm:py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base";
-  
-  // Dominant style adds a stronger shadow, slight hover lift, and a subtle pulse effect to draw the eye
-  const dominantStyle = dominant 
-    ? "shadow-[0_8px_30px_rgba(254,229,0,0.3)] hover:shadow-[0_12px_40px_rgba(254,229,0,0.4)] hover:-translate-y-1 border border-yellow-400/50" 
-    : "shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 border border-yellow-400/20";
-  
-  return (
-    <div className={`relative inline-block ${className}`}>
-      {dominant && (
-        <div className="absolute inset-0 bg-[#FEE500] rounded-2xl sm:rounded-[1.25rem] animate-ping opacity-20"></div>
-      )}
-      <a
-        href={KAKAO_CHANNEL_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`relative w-full ${baseStyle} ${sizeStyle} ${dominantStyle}`}
-      >
-        <MessageCircle className={size === "large" ? "w-6 h-6 sm:w-7 sm:h-7" : "w-5 h-5"} fill="#191919" />
-        카카오톡 채널 이동하기
-      </a>
-    </div>
-  );
-}
+import HomeCouponButtons from './components/HomeCouponButtons';
+import BenefitNotice from './components/BenefitNotice';
+import { PAYOUT_COPY } from './data/benefitCopy';
 
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode, delay?: number }) => (
   <motion.div
@@ -202,42 +173,53 @@ const HeroBackground = () => {
 
 const partnerCategories = [
   {
-    id: 'dept',
-    title: '백화점',
-    icon: Building2,
-    desc: '유명 브랜드 및 명품 쇼핑',
-    shortDesc: '명품 쇼핑',
-    maxRate: '최대 17%',
+    id: 'donki',
+    title: '돈키호테',
+    icon: Store,
+    desc: '쿠폰 즉시 할인 전용',
+    shortDesc: '쿠폰 할인',
+    maxRate: '쿠폰 할인',
     stores: [
-      { name: '다이마루 백화점', discount: '면세 10% + 5% 할인', payback: '2% 페이백' },
-      { name: '킨테츠 백화점', discount: '면세 10% + 5% 할인', payback: '2% 페이백' },
+      { name: '돈키호테', discount: '세금 포함 11,000엔↑ 5% · 33,000엔↑ 7%', payback: 'X' },
     ]
   },
   {
     id: 'drug',
     title: '드럭스토어',
     icon: Pill,
-    desc: '의약품, 화장품, 생활용품',
-    shortDesc: '의약품, 화장품',
-    maxRate: '최대 24%',
+    desc: '고쿠민·선드럭·코스모스·스기',
+    shortDesc: '5% 페이백',
+    maxRate: '5% 페이백',
     stores: [
-      { name: '돈키호테', discount: '면세 10% + 7% 할인', payback: 'X' },
-      { name: '고쿠민', discount: '면세 10% + 8% 할인', payback: '5% 페이백' },
-      { name: '선드럭', discount: '면세 10% + 7% 할인', payback: '5% 페이백' },
-      { name: '코스모스', discount: '면세 10% + 9% 할인', payback: '5% 페이백' },
-      { name: '스기', discount: '면세 10% + 8% 할인', payback: '5% 페이백' },
+      { name: '고쿠민', discount: '쿠폰 할인', payback: '5% 페이백' },
+      { name: '선드럭', discount: '쿠폰 할인', payback: '5% 페이백' },
+      { name: '코스모스', discount: '쿠폰 할인', payback: '5% 페이백' },
+      { name: '스기', discount: '쿠폰 할인', payback: '5% 페이백' },
     ]
   },
   {
     id: 'elec',
-    title: '전자기기',
+    title: '가전',
     icon: MonitorSmartphone,
-    desc: '가전제품 및 복합 쇼핑몰',
-    shortDesc: '가전, 쇼핑몰',
-    maxRate: '최대 22%',
+    desc: '에디온·빅카메라',
+    shortDesc: '에디온 5%',
+    maxRate: '5% 페이백',
     stores: [
-      { name: '에디온 전자상가', discount: '면세 10% + 7% 할인', payback: '5% 페이백' },
-      { name: '빅카메라', discount: '면세 10% + 7% 할인', payback: 'X' },
+      { name: '에디온 전자상가', discount: '쿠폰 할인', payback: '5% 페이백' },
+      { name: '빅카메라', discount: '쿠폰 할인', payback: 'X' },
+    ]
+  },
+  {
+    id: 'dept',
+    title: '백화점',
+    icon: Building2,
+    desc: '다이마루·마쓰자카야·킨테츠',
+    shortDesc: '2% 페이백',
+    maxRate: '2% 페이백',
+    stores: [
+      { name: '다이마루 백화점', discount: '쿠폰 할인', payback: '2% 페이백' },
+      { name: '마쓰자카야 백화점', discount: '나고야점·우에노점만 적용', payback: '2% 페이백' },
+      { name: '킨테츠 백화점', discount: '쿠폰 할인', payback: '2% 페이백' },
     ]
   }
 ];
@@ -246,7 +228,7 @@ export default function App() {
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-900 selection:bg-yellow-200 pb-24">
+    <div className="min-h-screen bg-gray-50 font-sans text-gray-900 selection:bg-yellow-200">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md z-40 border-b border-pink-100/60 shadow-[0_4px_20px_-10px_rgba(244,114,182,0.15)]">
         <div className="max-w-5xl mx-auto px-5 h-14 sm:h-16 flex items-center justify-center sm:justify-start">
@@ -260,6 +242,8 @@ export default function App() {
       </header>
 
       <main className="pt-14 sm:pt-16">
+        <HomeCouponButtons />
+
         {/* 1. Hero Section */}
         <section className="relative bg-white px-5 py-16 sm:py-32 overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-pink-50/80 via-white to-white -z-10"></div>
@@ -275,12 +259,10 @@ export default function App() {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-400">영수증만 찍으면 현금으로</span>
               </h1>
               <p className="text-base sm:text-xl text-gray-500 mb-10 sm:mb-12 leading-relaxed break-keep max-w-xl mx-auto font-medium">
-                제휴 매장에서 할인 받고, 종이 영수증은 카카오톡으로 보내세요. 영업일 기준 5일 내 카카오페이로 입금해 드립니다.
+                제휴 매장에서 할인 받고, 종이 영수증은 카카오톡으로 보내세요. {PAYOUT_COPY}.
               </p>
               
               <div className="flex flex-col items-center gap-6 sm:gap-8">
-                <KakaoCTA size="large" dominant className="w-full sm:w-auto" />
-                
                 {/* Trust Points - Ultra scannable */}
                 <div className="flex flex-wrap justify-center gap-3 sm:gap-8 mt-2 text-xs sm:text-sm font-bold text-gray-500">
                   <div className="flex items-center gap-2 bg-gray-50/80 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border border-gray-100/50 shadow-sm">
@@ -299,11 +281,11 @@ export default function App() {
 
                 <div className="mt-2 w-full sm:w-auto">
                   <Link 
-                    to="/drugstore"
+                    to="/coupons"
                     className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-4 sm:px-10 sm:py-5 rounded-2xl sm:rounded-[1.25rem] text-base sm:text-lg font-bold bg-blue-50/80 text-blue-600 border border-blue-200/60 shadow-sm hover:bg-blue-100/80 hover:shadow-md hover:-translate-y-0.5 transition-all active:scale-[0.98]"
                   >
                     <Ticket className="w-5 h-5 sm:w-6 sm:h-6" />
-                    할인쿠폰 받기
+                    전체 쿠폰 바로 보기
                   </Link>
                 </div>
               </div>
@@ -330,7 +312,7 @@ export default function App() {
                   <div className="text-blue-600 font-bold text-sm mb-1.5 tracking-wide">STEP 1</div>
                   <h3 className="text-lg sm:text-2xl font-bold mb-2">할인 코드 발급</h3>
                   <p className="text-sm sm:text-base text-gray-500 break-keep leading-relaxed">
-                    카카오톡에서 제휴 매장 할인 코드를 미리 확인하세요.
+                    전체 쿠폰 페이지에서 제휴 매장 할인 바코드를 미리 확인하세요.
                   </p>
                 </div>
               </div>
@@ -349,7 +331,7 @@ export default function App() {
                   <div className="text-blue-600 font-bold text-sm mb-1.5 tracking-wide">STEP 2</div>
                   <h3 className="text-lg sm:text-2xl font-bold mb-2">현지 쇼핑</h3>
                   <p className="text-sm sm:text-base text-gray-500 break-keep leading-relaxed">
-                    할인 코드를 제시하여 쇼핑하고, 종이 영수증을 챙겨주세요.
+                    계산 전에 쿠폰 바코드를 보여 주고 쇼핑한 뒤, 종이 영수증을 챙겨주세요.
                   </p>
                 </div>
               </div>
@@ -368,7 +350,7 @@ export default function App() {
                   <div className="text-blue-600 font-bold text-sm mb-1.5 tracking-wide">STEP 3</div>
                   <h3 className="text-lg sm:text-2xl font-bold mb-2">영수증 전송</h3>
                   <p className="text-sm sm:text-base text-gray-500 break-keep leading-relaxed">
-                    영수증 사진을 카카오톡으로 보내면 5일 내 입금됩니다.
+                    영수증 사진을 카카오톡으로 보내면 {PAYOUT_COPY}.
                   </p>
                 </div>
               </div>
@@ -387,7 +369,11 @@ export default function App() {
               </div>
             </FadeIn>
 
-            <div className="grid sm:grid-cols-3 gap-4 sm:gap-8 mb-10 sm:mb-12 items-start">
+            <div className="mb-8">
+              <BenefitNotice />
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 mb-10 sm:mb-12 items-start">
               {partnerCategories.map((category, index) => {
                 const isExpanded = expandedCategory === category.id;
                 const Icon = category.icon;
@@ -462,8 +448,8 @@ export default function App() {
             <FadeIn delay={0.4}>
               <div className="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-6 text-center">
                 <p className="text-gray-400 text-sm break-keep font-medium">
-                  * 매장별 정책 및 구매 제품 등에 따라 실제 할인 및 캐시백 적립률이 달라질 수 있습니다.<br className="hidden sm:block" />
-                  정확한 제휴 매장 목록과 적립률은 카카오톡 채널에서 즉시 확인 가능합니다.
+                  * 2026.12.20 기준입니다. 매장별 정책 및 구매 제품 등에 따라 실제 할인 및 페이백이 달라질 수 있습니다.<br className="hidden sm:block" />
+                  백화점 2% 페이백은 후쿠오카 다이마루 제외, 마쓰자카야는 나고야점·우에노점만 적용되며, 명품 부티크 및 일부 층·브랜드는 제외됩니다.
                 </p>
               </div>
             </FadeIn>
@@ -486,7 +472,7 @@ export default function App() {
                   <span className="text-blue-600 font-extrabold">Q.</span> 캐시백 지급을 위해 어떤 정보가 필요한가요?
                 </h3>
                 <p className="text-sm sm:text-base text-gray-600 leading-relaxed break-keep pl-7">
-                  별도의 연락처나 계좌번호, 본인인증도 필요 없습니다. <strong className="text-gray-900">카카오톡으로 영수증 인증</strong>만 완료해주시면, 해당 계정의 <strong className="text-gray-900">카카오페이</strong>로 즉시 입금해 드립니다.
+                  별도의 연락처나 계좌번호, 본인인증도 필요 없습니다. <strong className="text-gray-900">카카오톡으로 영수증 인증</strong>만 완료해주시면, {PAYOUT_COPY}.
                 </p>
               </div>
             </FadeIn>
@@ -508,7 +494,7 @@ export default function App() {
                   <span className="text-blue-600 font-extrabold">Q.</span> 할인이 되지 않더라도 바코드를 스캔해야 하나요?
                 </h3>
                 <p className="text-sm sm:text-base text-gray-600 leading-relaxed break-keep pl-7">
-                  <strong className="text-gray-900">맞습니다.</strong> 페이백을 받기 위해서는 꼭 채널에서 확인할 수 있는 바코드를 스캔하셔야 하며, 그래야 할인을 받지 않더라도 페이백이 가능합니다.
+                  <strong className="text-gray-900">맞습니다.</strong> 페이백을 받기 위해서는 계산 전에 쿠폰 바코드를 보여 주셔야 하며, 그래야 할인을 받지 않더라도 페이백이 가능합니다.
                 </p>
               </div>
             </FadeIn>
@@ -519,7 +505,7 @@ export default function App() {
                   <span className="text-blue-600 font-extrabold">Q.</span> 캐시백은 언제 입금되나요?
                 </h3>
                 <p className="text-sm sm:text-base text-gray-600 leading-relaxed break-keep pl-7">
-                  보내주신 영수증의 검수가 완료된 후, <strong className="text-gray-900">영업일 기준 5일 이내</strong>에 고객님의 카카오페이로 안전하게 원화 입금 처리됩니다.
+                  보내주신 영수증의 검수가 완료된 후, <strong className="text-gray-900">{PAYOUT_COPY}</strong>.
                 </p>
               </div>
             </FadeIn>
@@ -538,8 +524,17 @@ export default function App() {
                   일본 여행 출발 전,<br className="hidden sm:block" />혜택부터 확인하세요.
                 </h2>
                 <p className="text-blue-100 text-base sm:text-xl break-keep max-w-xl mx-auto font-medium">
-                  지금 카카오톡 채널을 추가하고 제휴 매장과 할인 코드를 받아보세요.
+                  전체 쿠폰 페이지에서 제휴 매장 바코드를 바로 확인하세요.
                 </p>
+                <div className="mt-8">
+                  <Link
+                    to="/coupons"
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-7 py-4 text-base font-bold text-blue-700 shadow-sm"
+                  >
+                    <Ticket className="w-5 h-5" />
+                    전체 쿠폰 바로 보기
+                  </Link>
+                </div>
               </div>
             </div>
           </FadeIn>
@@ -547,7 +542,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-gray-100 pt-12 pb-32 px-5 border-t border-gray-200">
+      <footer className="bg-gray-100 pt-12 pb-12 px-5 border-t border-gray-200">
         <div className="max-w-5xl mx-auto text-left text-gray-500 text-xs sm:text-sm leading-relaxed break-keep">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
             {/* Business Information */}
@@ -566,7 +561,7 @@ export default function App() {
                 <strong className="text-gray-500">서비스 안내:</strong> 본 서비스는 일본 내 제휴 매장에서 발생한 구매를 바탕으로 캐시백을 제공하는 서비스입니다. 당사는 상품의 판매 당사자가 아니며, 모든 구매 거래는 고객과 제휴 매장 간에 직접 이루어집니다.
               </p>
               <p>
-                <strong className="text-gray-500">캐시백 정책:</strong> 캐시백 적립률 및 지급 일정은 제휴 매장의 조건 및 당사 내부 정책에 따라 변동될 수 있습니다. 최신 캐시백 조건 및 지급 일정은 카카오톡 채널을 통해 확인하실 수 있으며, 캐시백은 영수증 검증 완료 후 지급됩니다.
+                <strong className="text-gray-500">캐시백 정책:</strong> 캐시백 적립률 및 지급 일정은 제휴 매장의 조건 및 당사 내부 정책에 따라 변동될 수 있습니다. 페이백은 {PAYOUT_COPY}.
               </p>
               <p>
                 <strong className="text-gray-500">개인정보 처리:</strong> 서비스 이용 시 별도의 연락처, 계좌 정보, 본인인증을 요구하지 않으며, 카카오톡을 통한 영수증 확인 및 카카오페이 지급 목적으로만 최소한의 정보를 활용합니다.
@@ -582,19 +577,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      {/* 2. Bottom-right floating button */}
-      <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50">
-        <a
-          href={KAKAO_CHANNEL_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 bg-[#FEE500] text-[#191919] font-bold px-4 py-4 sm:px-6 sm:py-4 rounded-2xl sm:rounded-[1.25rem] shadow-[0_8px_30px_rgba(0,0,0,0.15)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.2)] hover:-translate-y-1 active:scale-95 transition-all border border-yellow-400/30 w-full sm:w-auto"
-        >
-          <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" fill="#191919" />
-          <span className="text-base">카카오톡 채널 이동하기</span>
-        </a>
-      </div>
     </div>
   );
 }
