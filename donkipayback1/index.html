@@ -9,18 +9,28 @@
     <script>
       (function () {
         var path = location.pathname.replace(/\/+$/, "") || "/";
-        if (path !== "/kakao") return;
+        var pages = {
+          "/kakao": {
+            title: "일본 쇼핑, 쿠폰 받고 페이백까지 | 돈키페이백",
+            description:
+              "드럭스토어·에디온 5% · 다이마루·마쓰자카야·킨테츠 2% 페이백. 카카오 채널을 추가하고 쿠폰을 받은 뒤, 영수증을 보내 페이백을 신청하세요."
+          },
+          "/donki-copy": {
+            title: "돈키호테 쿠폰 링크 복사 | 돈키페이백",
+            description:
+              "돈키호테 공식 제휴 쿠폰 링크를 복사하거나 사파리·크롬으로 열어, 결제 전에 직원에게 보여 주세요."
+          }
+        };
+        var page = pages[path];
+        if (!page) return;
         var meta = document.querySelector('meta[name="description"]');
         document.documentElement.dataset.defaultTitle = document.title;
         if (meta) {
           document.documentElement.dataset.defaultDescription = meta.getAttribute("content") || "";
         }
-        document.title = "일본 쇼핑, 쿠폰 받고 페이백까지 | 돈키페이백";
+        document.title = page.title;
         if (meta) {
-          meta.setAttribute(
-            "content",
-            "드럭스토어·에디온 5% · 다이마루·마쓰자카야·킨테츠 2% 페이백. 카카오 채널을 추가하고 쿠폰을 받은 뒤, 영수증을 보내 페이백을 신청하세요."
-          );
+          meta.setAttribute("content", page.description);
         }
       })();
     </script>
