@@ -8,6 +8,7 @@ import DrugstorePage from './pages/DrugstorePage.tsx';
 import DepartmentPage from './pages/DepartmentPage.tsx';
 import ElectronicsPage from './pages/ElectronicsPage.tsx';
 import KakaoLandingPage from './pages/KakaoLandingPage.tsx';
+import DonkiCopyPage from './pages/DonkiCopyPage.tsx';
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(
@@ -21,6 +22,8 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/department" element={<DepartmentPage />} />
         <Route path="/electronics" element={<ElectronicsPage />} />
         <Route path="/kakao" element={<KakaoLandingPage />} />
+        <Route path="/donki-copy" element={<DonkiCopyPage />} />
+        <Route path="/donki-copy/" element={<DonkiCopyPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

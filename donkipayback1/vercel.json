@@ -5,6 +5,14 @@
       "destination": "/en/index.html"
     },
     {
+      "source": "/donki-copy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/donki-copy/",
+      "destination": "/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
