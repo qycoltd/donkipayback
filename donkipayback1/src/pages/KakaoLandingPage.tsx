@@ -9,6 +9,7 @@ import {
   DUTY_FREE_COPY,
   PAYBACK_2_EXCEPTIONS,
   PAYBACK_5_CONDITIONS,
+  KAKAO_SUPPORT_HOURS,
   PAYOUT_COPY,
 } from "../data/benefitCopy";
 
@@ -181,6 +182,9 @@ export default function KakaoLandingPage() {
               이미 채널 친구라면 채팅으로 문의
             </a>
           </p>
+          <p className="mt-1 text-center text-xs font-bold text-[#4b5563] break-keep">
+            {KAKAO_SUPPORT_HOURS}
+          </p>
         </div>
 
         <section className="px-5 pt-[22px]">
@@ -283,6 +287,7 @@ export default function KakaoLandingPage() {
               카카오톡 채널
             </a>
           </p>
+          <p className="mb-2 text-xs font-bold text-[#4b5563]">{KAKAO_SUPPORT_HOURS}</p>
           <p>
             본 서비스는 일본 내 제휴 매장 구매를 바탕으로 캐시백을 제공해요. 당사는 상품의 판매 당사자가 아니며, 요율과 지급 일정은 달라질 수 있어요. 최신 조건은 카카오톡 채널에서 확인해 주세요.
           </p>

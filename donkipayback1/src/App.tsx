@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import HomeCouponButtons from './components/HomeCouponButtons';
 import BenefitNotice from './components/BenefitNotice';
-import { PAYOUT_COPY } from './data/benefitCopy';
+import { KAKAO_SUPPORT_HOURS, PAYOUT_COPY, PAYOUT_TIMING, RECEIPT_CONFIRM_COPY } from './data/benefitCopy';
 
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode, delay?: number }) => (
   <motion.div
@@ -201,9 +201,9 @@ const partnerCategories = [
     id: 'elec',
     title: '가전',
     icon: MonitorSmartphone,
-    desc: '에디온·빅카메라',
-    shortDesc: '에디온 5%',
-    maxRate: '5% 페이백',
+    desc: '에디온 5% 페이백 · 빅카메라 쿠폰 3~7%',
+    shortDesc: '에디온 5% 페이백 · 빅카메라 쿠폰 3~7%',
+    maxRate: '에디온 5% 페이백 · 빅카메라 쿠폰 3~7%',
     stores: [
       { name: '에디온 전자상가', discount: '쿠폰 할인', payback: '5% 페이백' },
       { name: '빅카메라', discount: '쿠폰 할인', payback: 'X' },
@@ -275,7 +275,7 @@ export default function App() {
                   </div>
                   <div className="flex items-center gap-2 bg-gray-50/80 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border border-gray-100/50 shadow-sm">
                     <Clock className="w-4 h-4 text-gray-400" />
-                    5일 내 입금
+                    {PAYOUT_TIMING}
                   </div>
                 </div>
 
@@ -350,7 +350,7 @@ export default function App() {
                   <div className="text-blue-600 font-bold text-sm mb-1.5 tracking-wide">STEP 3</div>
                   <h3 className="text-lg sm:text-2xl font-bold mb-2">영수증 전송</h3>
                   <p className="text-sm sm:text-base text-gray-500 break-keep leading-relaxed">
-                    영수증 사진을 카카오톡으로 보내면 {PAYOUT_COPY}.
+                    {RECEIPT_CONFIRM_COPY}
                   </p>
                 </div>
               </div>
@@ -391,16 +391,16 @@ export default function App() {
                           </div>
                           <div className="flex-grow min-w-0">
                             <h3 className="text-lg sm:text-2xl font-bold whitespace-nowrap">{category.title}</h3>
-                            <p className="text-gray-400 text-xs sm:text-sm sm:hidden mt-0.5 whitespace-nowrap truncate">{category.shortDesc}</p>
+                            <p className={`text-gray-400 text-xs sm:text-sm sm:hidden mt-0.5 ${category.id === 'elec' ? 'break-keep leading-snug' : 'whitespace-nowrap truncate'}`}>{category.shortDesc}</p>
                           </div>
                         </div>
                         
                         <p className="text-gray-400 text-base mb-6 flex-grow hidden sm:block w-full">{category.desc}</p>
                         
                         <div className="sm:pt-6 sm:border-t sm:border-white/10 shrink-0 sm:w-full text-right sm:text-left flex items-center sm:items-end justify-end sm:justify-between gap-3 sm:gap-0">
-                          <div className="text-right sm:text-left">
-                            <div className="text-xs sm:text-sm text-gray-400 font-bold mb-0.5 sm:mb-1">예상 총 혜택</div>
-                            <div className="text-xl sm:text-4xl font-extrabold text-blue-400 whitespace-nowrap">{category.maxRate}</div>
+                          <div className={`text-right sm:text-left ${category.id === 'elec' ? 'hidden sm:block' : ''}`}>
+                            <div className="text-xs sm:text-sm text-gray-400 font-bold mb-0.5 sm:mb-1">{category.id === 'elec' ? '매장별 혜택' : '예상 총 혜택'}</div>
+                            <div className={`font-extrabold text-blue-400 ${category.id === 'elec' ? 'text-sm sm:text-lg leading-snug break-keep' : 'text-xl sm:text-4xl whitespace-nowrap'}`}>{category.maxRate}</div>
                           </div>
                           <div className="shrink-0 sm:pb-1">
                             <ChevronDown className={`w-5 h-5 sm:w-6 sm:h-6 text-gray-400 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
@@ -552,6 +552,7 @@ export default function App() {
                 <p>대표: CUI HU (최호)</p>
                 <p>사업자등록번호: 379-85-02459</p>
                 <p>고객센터: 1544-9687 / 카카오톡 채널</p>
+                <p>{KAKAO_SUPPORT_HOURS}</p>
               </div>
             </div>
 

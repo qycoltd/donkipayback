@@ -1,7 +1,17 @@
 export const BENEFIT_STANDARD_DATE = "2026.12.20 기준";
 
+export const PAYOUT_TIMING = "확인 후 영업일 5일 이내";
+
 export const PAYOUT_COPY =
-  "확인 후 영업일 기준 5일 이내 카카오페이로 지급해 드립니다";
+  "확인 후 영업일 5일 이내 카카오페이로 지급해 드립니다";
+
+export const RECEIPT_CONFIRM_COPY =
+  "카카오톡 1:1 채팅으로 영수증을 보내주시면(24시간 접수) 확인 후 같은 채팅방으로 접수 확인 답장을 드리며, 검토 완료 후 영업일 5일 이내 카카오페이로 지급됩니다.";
+
+export const KAKAO_SUPPORT_HOURS =
+  "카카오톡 1:1 상담: 24시간 운영 (매일 00:00~23:59)";
+
+export const COUPON_ONLY_PAYBACK_NOTE = "쿠폰 할인 전용 · 페이백 없음";
 
 export const DUTY_FREE_COPY =
   "면세는 출국 시 공항 키오스크 면세 환급 방식이며, 세전 5,000엔 이상 구매 시 적용됩니다.";
@@ -22,7 +32,7 @@ export const PAYBACK_5_STORES =
   "드럭스토어(고쿠민·선드럭·코스모스·스기), 에디온";
 
 export const PAYBACK_5_CONDITIONS =
-  "영수증 1장 세전 5,500엔 이상 면세 구매 기준, 소비세 제외 금액 기준, 카카오페이 5영업일 내 지급";
+  "영수증 1장 세전 5,500엔 이상 면세 구매 기준, 소비세 제외 금액 기준, 확인 후 영업일 5일 이내 카카오페이 지급";
 
 export const PAYBACK_2_STORES = "다이마루·마쓰자카야·킨테츠 백화점";
 
