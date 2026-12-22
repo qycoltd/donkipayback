@@ -6,7 +6,13 @@ import {
   Ticket,
   X,
 } from "lucide-react";
-import { DONKI_COUPON_URL } from "../data/benefitCopy";
+import CouponImage from "../components/CouponImage";
+import {
+  COUPON_ONLY_PAYBACK_NOTE,
+  DONKI_COUPON_URL,
+  KAKAO_SUPPORT_HOURS,
+  RECEIPT_CONFIRM_COPY,
+} from "../data/benefitCopy";
 import {
   couponCategories,
   DUTY_FREE_PAGE_NOTICE,
@@ -131,8 +137,9 @@ function BarcodeModal({
         ref={scrollerRef}
         className="min-h-0 flex-1 overflow-auto bg-white px-1 pb-1"
       >
-        <img
-          ref={imageRef}
+        <CouponImage
+          key={`${store.id}-${store.couponImages[0]}`}
+          imgRef={imageRef}
           src={store.couponImages[0]}
           alt={`${store.name} 쿠폰 바코드`}
           className="mx-auto block h-auto w-full max-w-[720px] bg-white"
@@ -160,6 +167,9 @@ function StoreCouponView({
   onEnlarge: () => void;
 }) {
   const extraImages = store.couponImages.slice(1);
+  const imageKey = `${store.id}-${store.couponImages[0]}`;
+  const [readyKey, setReadyKey] = useState<string | null>(null);
+  const primaryReady = readyKey === imageKey;
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#111827]">
@@ -214,22 +224,26 @@ function StoreCouponView({
               store.barcodeFocus === "full" ? "" : "h-[240px]"
             }`}
           >
-            <img
+            <CouponImage
+              key={`${store.id}-${store.couponImages[0]}`}
               src={store.couponImages[0]}
               alt={`${store.name} 쿠폰`}
-              className={`h-full w-full bg-white ${
+              wrapperClassName="h-full w-full"
+              className={`w-full bg-white ${
                 store.barcodeFocus === "full"
                   ? "h-auto object-contain"
-                  : `object-cover ${focusClass(store.barcodeFocus)}`
+                  : `h-full object-cover ${focusClass(store.barcodeFocus)}`
               }`}
+              onLoad={() => setReadyKey(imageKey)}
             />
           </div>
           <button
             type="button"
             onClick={onEnlarge}
-            className="mt-3 inline-flex w-full items-center justify-center rounded-xl bg-[#0F172A] px-4 py-3.5 text-[17px] font-extrabold text-white"
+            disabled={!primaryReady}
+            className="mt-3 inline-flex w-full items-center justify-center rounded-xl bg-[#0F172A] px-4 py-3.5 text-[17px] font-extrabold text-white disabled:cursor-not-allowed disabled:bg-[#94A3B8]"
           >
-            {store.enlargeLabel}
+            {primaryReady ? store.enlargeLabel : "쿠폰 이미지를 불러오는 중…"}
           </button>
           <p className="mt-2 text-center text-[16px] font-medium text-[#111827] break-keep">
             {store.caption}
@@ -239,8 +253,8 @@ function StoreCouponView({
         {extraImages.length > 0 ? (
           <section className="mt-3 space-y-3">
             {extraImages.map((src, index) => (
-              <img
-                key={src}
+              <CouponImage
+                key={`${store.id}-${src}`}
                 src={src}
                 alt={`${store.name} 쿠폰 안내 ${index + 2}`}
                 className="h-auto w-full rounded-2xl border border-[#E5E7EB] bg-white"
@@ -270,12 +284,26 @@ function StoreCouponView({
         >
           다른 매장 쿠폰 보기
         </button>
-        <a
-          href={KAKAO_PAYBACK_URL}
-          className="mt-3 block text-center text-[16px] font-bold text-[#1D4ED8] underline underline-offset-2"
-        >
-          페이백 신청은 결제 후 카카오톡에서
-        </a>
+        {store.paybackEligible ? (
+          <>
+            <a
+              href={KAKAO_PAYBACK_URL}
+              className="mt-3 block text-center text-[16px] font-bold text-[#1D4ED8] underline underline-offset-2"
+            >
+              페이백 신청은 결제 후 카카오톡에서
+            </a>
+            <p className="mt-2 text-center text-[14px] font-medium leading-relaxed text-[#1F2937] break-keep">
+              {RECEIPT_CONFIRM_COPY}
+            </p>
+            <p className="mt-2 text-center text-[13px] font-bold text-[#374151] break-keep">
+              {KAKAO_SUPPORT_HOURS}
+            </p>
+          </>
+        ) : (
+          <p className="mt-3 text-center text-[16px] font-extrabold text-[#111827] break-keep">
+            {COUPON_ONLY_PAYBACK_NOTE}
+          </p>
+        )}
       </main>
     </div>
   );
@@ -332,6 +360,7 @@ export default function CouponsPage() {
     return (
       <>
         <StoreCouponView
+          key={store.id}
           category={category}
           store={store}
           onSelectStore={(id) => {
@@ -343,7 +372,11 @@ export default function CouponsPage() {
           onEnlarge={() => setEnlarged(true)}
         />
         {enlarged ? (
-          <BarcodeModal store={store} onClose={() => setEnlarged(false)} />
+          <BarcodeModal
+            key={store.id}
+            store={store}
+            onClose={() => setEnlarged(false)}
+          />
         ) : null}
       </>
     );
@@ -452,6 +485,12 @@ export default function CouponsPage() {
           </a>
           <p className="mt-2 text-[15px] font-medium leading-snug text-[#1F2937] break-keep">
             {PAYBACK_SUMMARY}
+          </p>
+          <p className="mt-2 text-[14px] font-medium leading-relaxed text-[#1F2937] break-keep">
+            {RECEIPT_CONFIRM_COPY}
+          </p>
+          <p className="mt-2 text-[13px] font-bold text-[#374151] break-keep">
+            {KAKAO_SUPPORT_HOURS}
           </p>
         </section>
 

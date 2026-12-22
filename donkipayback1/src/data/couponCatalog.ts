@@ -12,6 +12,7 @@ export interface CouponStore {
   caption: string;
   conditions: string[];
   codeOnlyNote?: string;
+  paybackEligible: boolean;
 }
 
 export interface CouponCategory {
@@ -49,7 +50,7 @@ export const couponCategories: CouponCategory[] = [
     id: "drugstore",
     name: "드럭스토어",
     storesLabel: "고쿠민 · 선드럭 · 코스모스 · 스기",
-    pill: "대상 5%",
+    pill: "페이백 5%",
     accent: {
       badge: "bg-[#15803D]",
       pillBg: "bg-[#DCFCE7]",
@@ -66,6 +67,7 @@ export const couponCategories: CouponCategory[] = [
         headerSubtitle: "쿠폰 5~8% 할인 · 대상 구매 건 5% 페이백",
         enlargeLabel: "바코드 크게 보기",
         caption: "바코드를 직원에게 먼저 보여주세요",
+        paybackEligible: true,
         conditions: [
           "계산 전에 쿠폰 바코드를 직원에게 보여 주세요.",
           "할인: 세금 제외 1만엔 이상 5%, 3만엔 이상 8% (쿠폰 이미지 기준).",
@@ -81,6 +83,7 @@ export const couponCategories: CouponCategory[] = [
         headerSubtitle: "쿠폰 3~5% 할인 · 대상 구매 건 5% 페이백",
         enlargeLabel: "바코드 크게 보기",
         caption: "바코드를 직원에게 먼저 보여주세요",
+        paybackEligible: true,
         conditions: [
           "계산 전에 쿠폰 바코드를 직원에게 보여 주세요.",
           "할인: 세금 제외 1만엔 이상 3%, 3만엔 이상 5% (쿠폰 이미지 기준).",
@@ -96,6 +99,7 @@ export const couponCategories: CouponCategory[] = [
         headerSubtitle: "쿠폰 5~9% 할인 · 대상 구매 건 5% 페이백",
         enlargeLabel: "바코드 크게 보기",
         caption: "바코드를 직원에게 먼저 보여주세요",
+        paybackEligible: true,
         conditions: [
           "계산 전에 쿠폰 바코드를 직원에게 보여 주세요.",
           "할인: 1만엔 이상 5%, 3만엔 이상 7%, 5만엔 이상 9% (쿠폰 이미지 기준).",
@@ -115,6 +119,7 @@ export const couponCategories: CouponCategory[] = [
         headerSubtitle: "쿠폰 4~8% 할인 · 대상 구매 건 5% 페이백",
         enlargeLabel: "바코드 크게 보기",
         caption: "바코드를 직원에게 먼저 보여주세요",
+        paybackEligible: true,
         conditions: [
           "계산 전에 쿠폰 바코드를 직원에게 보여 주세요.",
           "할인: 1만~29,999엔 4%, 3만~49,999엔 6%, 5만엔 이상 8%. 임의 1품목 15% 쿠폰도 있습니다.",
@@ -149,6 +154,7 @@ export const couponCategories: CouponCategory[] = [
         headerSubtitle: "쿠폰 5~7% 할인 · 대상 구매 건 5% 페이백",
         enlargeLabel: "바코드 크게 보기",
         caption: "바코드를 직원에게 먼저 보여주세요",
+        paybackEligible: true,
         conditions: [
           "계산 전에 쿠폰 바코드를 직원에게 보여 주세요. ①카운트JAN과 ②값인JAN을 모두 스캔해야 합니다.",
           "할인: 대상 상품 7% 또는 5% (쿠폰 이미지 기준).",
@@ -164,6 +170,7 @@ export const couponCategories: CouponCategory[] = [
         headerSubtitle: "쿠폰 3~7% 할인 · 별도 페이백 없음",
         enlargeLabel: "바코드 크게 보기",
         caption: "바코드를 직원에게 먼저 보여주세요",
+        paybackEligible: false,
         conditions: [
           "계산 전에 쿠폰 바코드를 직원에게 보여 주세요.",
           "할인: 상품군별 5% · 3% · 7% (쿠폰 이미지 기준).",
@@ -177,7 +184,7 @@ export const couponCategories: CouponCategory[] = [
     id: "department",
     name: "백화점",
     storesLabel: "다이마루 · 마쓰자카야 · 킨테츠",
-    pill: "대상 2%",
+    pill: "페이백 2%",
     accent: {
       badge: "bg-[#B45309]",
       pillBg: "bg-[#FEF3C7]",
@@ -198,6 +205,7 @@ export const couponCategories: CouponCategory[] = [
         headerSubtitle: "쿠폰 5% 할인 · 대상 구매 건 2% 페이백",
         enlargeLabel: "바코드 크게 보기",
         caption: "바코드를 직원에게 먼저 보여주세요",
+        paybackEligible: true,
         conditions: [
           "계산 전에 쿠폰 바코드를 직원에게 보여 주세요.",
           "할인: 세금 포함 3,000엔 이상 구매 시 5% (쿠폰 이미지 기준).",
@@ -217,6 +225,7 @@ export const couponCategories: CouponCategory[] = [
         headerSubtitle: "쿠폰 5% 할인 · 대상 구매 건 2% 페이백",
         enlargeLabel: "바코드 크게 보기",
         caption: "바코드를 직원에게 먼저 보여주세요",
+        paybackEligible: true,
         conditions: [
           "계산 전에 쿠폰 바코드를 직원에게 보여 주세요.",
           "할인: 세금 포함 3,000엔 이상 구매 시 5% (쿠폰 이미지 기준).",
@@ -234,6 +243,7 @@ export const couponCategories: CouponCategory[] = [
         headerSubtitle: "쿠폰 5% 할인 · 대상 구매 건 2% 페이백",
         enlargeLabel: "쿠폰 크게 보기",
         caption: "쿠폰 코드 Z114-10을 직원에게 먼저 보여주세요",
+        paybackEligible: true,
         codeOnlyNote:
           "킨테츠 쿠폰은 스캔용 바코드가 아니라 쿠폰 코드 Z114-10이 적힌 안내 포스터입니다. 계산 전에 이 화면을 보여 주세요.",
         conditions: [
