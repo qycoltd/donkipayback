@@ -418,8 +418,8 @@ export default function CouponsPage() {
           >
             공식 쿠폰 열기
           </a>
-          <p className="mt-2 text-center text-[14px] font-medium text-[#111827] break-keep">
-            실시간 바코드는 돈키호테 공식 페이지에서 확인
+          <p className="mt-2 text-center text-[15px] font-semibold leading-snug text-[#111827] break-keep">
+            버튼을 누르면 돈키호테 외부 공식 페이지로 이동합니다. 실시간 바코드는 그 페이지에서 확인하세요.
           </p>
         </section>
 
@@ -435,41 +435,43 @@ export default function CouponsPage() {
                   key={item.id}
                   type="button"
                   onClick={() => openCategory(item.id)}
-                  className="flex w-full items-center gap-3 rounded-2xl border border-[#E5E7EB] bg-white px-3.5 py-3 text-left shadow-sm"
+                  className="flex w-full items-start gap-3 rounded-2xl border border-[#E5E7EB] bg-white px-3.5 py-3 text-left shadow-sm"
                 >
                   <span
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white ${item.accent.badge}`}
+                    className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white ${item.accent.badge}`}
                   >
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[17px] font-extrabold text-[#111827]">
-                      {item.name}
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="text-[17px] font-extrabold text-[#111827]">
+                        {item.name}
+                      </span>
+                      {item.tileBenefits ? null : (
+                        <span
+                          className={`shrink-0 rounded-full px-2.5 py-1 text-[13px] font-extrabold ${item.accent.pillBg} ${item.accent.pillText}`}
+                        >
+                          {item.pill}
+                        </span>
+                      )}
                     </span>
                     {item.tileBenefits ? (
                       <span className="mt-0.5 flex flex-col gap-0.5">
                         {item.tileBenefits.map((benefit) => (
                           <span
                             key={benefit}
-                            className={`block text-[14px] font-extrabold leading-snug break-keep ${item.accent.pillText}`}
+                            className={`block text-[16px] font-extrabold leading-snug break-keep ${item.accent.pillText}`}
                           >
                             {benefit}
                           </span>
                         ))}
                       </span>
                     ) : (
-                      <span className="mt-0.5 block text-[15px] font-medium text-[#1F2937] break-keep">
+                      <span className="mt-0.5 block text-[16px] font-bold leading-snug text-[#111827] break-keep">
                         {item.storesLabel}
                       </span>
                     )}
                   </span>
-                  {item.tileBenefits ? null : (
-                    <span
-                      className={`shrink-0 rounded-full px-2.5 py-1 text-[13px] font-extrabold ${item.accent.pillBg} ${item.accent.pillText}`}
-                    >
-                      {item.pill}
-                    </span>
-                  )}
                 </button>
               );
             })}
@@ -497,6 +499,15 @@ export default function CouponsPage() {
         <p className="mt-4 text-[14px] font-medium leading-relaxed text-[#1F2937] break-keep">
           {DUTY_FREE_PAGE_NOTICE}
         </p>
+
+        <footer className="mt-6 border-t border-[#D1D5DB] pt-4 text-[15px] font-semibold leading-relaxed text-[#111827] break-keep">
+          <p className="text-[16px] font-extrabold text-[#111827]">사업자 정보</p>
+          <p className="mt-1.5">주식회사 큐와이</p>
+          <p>대표: CUI HU (최호)</p>
+          <p>사업자등록번호: 379-85-02459</p>
+          <p>고객센터: 1544-9687 / 카카오톡 채널</p>
+          <p>{KAKAO_SUPPORT_HOURS}</p>
+        </footer>
       </main>
     </div>
   );
