@@ -457,12 +457,18 @@ export default function CouponsPage() {
                     </span>
                     {item.tileBenefits ? (
                       <span className="mt-0.5 flex flex-col gap-0.5">
-                        {item.tileBenefits.map((benefit) => (
-                          <span
-                            key={benefit}
-                            className={`block text-[16px] font-extrabold leading-snug break-keep ${item.accent.pillText}`}
-                          >
-                            {benefit}
+                        {item.tileBenefits.map((benefit, index) => (
+                          <span key={benefit}>
+                            <span
+                              className={`block text-[16px] font-extrabold leading-snug break-keep ${item.accent.pillText}`}
+                            >
+                              {benefit}
+                            </span>
+                            {index === 0 && item.tileNote ? (
+                              <span className="mt-0.5 block text-[16px] font-bold leading-snug text-[#111827] break-keep">
+                                {item.tileNote}
+                              </span>
+                            ) : null}
                           </span>
                         ))}
                       </span>

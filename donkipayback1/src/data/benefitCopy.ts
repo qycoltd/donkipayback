@@ -32,7 +32,7 @@ export const PAYBACK_5_STORES =
   "드럭스토어(고쿠민·선드럭·코스모스·스기), 에디온";
 
 export const PAYBACK_5_CONDITIONS =
-  "영수증 1장 세전 5,500엔 이상 면세 구매 기준, 소비세 제외 금액 기준, 확인 후 영업일 5일 이내 카카오페이 지급";
+  "영수증 1장 세금 포함 5,500엔 이상 면세 구매 기준, 확인 후 영업일 5일 이내 카카오페이 지급";
 
 export const PAYBACK_2_STORES = "다이마루·마쓰자카야·킨테츠 백화점";
 
