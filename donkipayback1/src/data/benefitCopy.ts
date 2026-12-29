@@ -11,6 +11,13 @@ export const RECEIPT_CONFIRM_COPY =
 export const KAKAO_SUPPORT_HOURS =
   "카카오톡 1:1 상담: 24시간 운영 (매일 00:00~23:59)";
 
+export const BUSINESS_NAME = "상호 주식회사 큐와이";
+export const BUSINESS_CEO = "대표 최군";
+export const BUSINESS_REG_NO = "사업자등록번호 657-81-03267";
+export const BUSINESS_ADDRESS =
+  "주소 서울특별시 금천구 가산디지털2로 166, 1004호(가산동, 에이스 K1타워)";
+export const BUSINESS_CUSTOMER_CENTER = "고객센터 1544-9687";
+
 export const COUPON_ONLY_PAYBACK_NOTE = "쿠폰 할인 전용 · 페이백 없음";
 
 export const DUTY_FREE_COPY =

@@ -3,6 +3,10 @@ import { Link } from "react-router-dom";
 import { KAKAO_CHANNEL_ADD_URL } from "../config/naverWcs.ts";
 import {
   BENEFIT_STANDARD_DATE,
+  BUSINESS_ADDRESS,
+  BUSINESS_CEO,
+  BUSINESS_NAME,
+  BUSINESS_REG_NO,
   COUPON_CHECKOUT_NOTE,
   COUPON_ONLY_NOTE,
   DONKI_COUPON_CONDITIONS,
@@ -272,8 +276,13 @@ export default function KakaoLandingPage() {
         </div>
 
         <footer className="mt-7 bg-[#f3f4f6] px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-[22px] text-[11px] leading-[1.6] text-[#6b7280] break-keep">
+          <p className="mb-2 text-xs font-bold text-[#4b5563]">사업자 정보</p>
+          <p>{BUSINESS_NAME}</p>
+          <p>{BUSINESS_CEO}</p>
+          <p>{BUSINESS_REG_NO}</p>
+          <p>{BUSINESS_ADDRESS}</p>
           <p className="mb-2 text-xs font-bold text-[#4b5563]">
-            주식회사 큐와이 · 고객센터{" "}
+            고객센터{" "}
             <a href="tel:1544-9687" className="text-[#4b5563]">
               1544-9687
             </a>{" "}
