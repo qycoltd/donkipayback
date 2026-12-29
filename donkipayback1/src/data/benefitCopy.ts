@@ -11,6 +11,13 @@ export const RECEIPT_CONFIRM_COPY =
 export const KAKAO_SUPPORT_HOURS =
   "카카오톡 1:1 상담: 24시간 운영 (매일 00:00~23:59)";
 
+export const BUSINESS_NAME = "상호 주식회사 큐와이";
+export const BUSINESS_CEO = "대표 최군";
+export const BUSINESS_REG_NO = "사업자등록번호 657-81-03267";
+export const BUSINESS_ADDRESS =
+  "주소 서울특별시 금천구 가산디지털2로 166, 1004호(가산동, 에이스 K1타워)";
+export const BUSINESS_CUSTOMER_CENTER = "고객센터 1544-9687";
+
 export const COUPON_ONLY_PAYBACK_NOTE = "쿠폰 할인 전용 · 페이백 없음";
 
 export const DUTY_FREE_COPY =
@@ -32,7 +39,7 @@ export const PAYBACK_5_STORES =
   "드럭스토어(고쿠민·선드럭·코스모스·스기), 에디온";
 
 export const PAYBACK_5_CONDITIONS =
-  "영수증 1장 세전 5,500엔 이상 면세 구매 기준, 소비세 제외 금액 기준, 확인 후 영업일 5일 이내 카카오페이 지급";
+  "영수증 1장 세금 포함 5,500엔 이상 면세 구매 기준, 확인 후 영업일 5일 이내 카카오페이 지급";
 
 export const PAYBACK_2_STORES = "다이마루·마쓰자카야·킨테츠 백화점";
 

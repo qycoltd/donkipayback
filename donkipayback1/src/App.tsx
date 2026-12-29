@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import HomeCouponButtons from './components/HomeCouponButtons';
 import BenefitNotice from './components/BenefitNotice';
-import { KAKAO_SUPPORT_HOURS, PAYOUT_COPY, PAYOUT_TIMING, RECEIPT_CONFIRM_COPY } from './data/benefitCopy';
+import { BUSINESS_ADDRESS, BUSINESS_CEO, BUSINESS_CUSTOMER_CENTER, BUSINESS_NAME, BUSINESS_REG_NO, KAKAO_SUPPORT_HOURS, PAYOUT_COPY, PAYOUT_TIMING, RECEIPT_CONFIRM_COPY } from './data/benefitCopy';
 
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode, delay?: number }) => (
   <motion.div
@@ -547,11 +547,13 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
             {/* Business Information */}
             <div className="md:col-span-4">
-              <h4 className="font-bold text-gray-700 mb-3 text-sm">주식회사 큐와이</h4>
+              <h4 className="font-bold text-gray-700 mb-3 text-sm">사업자 정보</h4>
               <div className="space-y-1.5 font-medium">
-                <p>대표: CUI HU (최호)</p>
-                <p>사업자등록번호: 379-85-02459</p>
-                <p>고객센터: 1544-9687 / 카카오톡 채널</p>
+                <p>{BUSINESS_NAME}</p>
+                <p>{BUSINESS_CEO}</p>
+                <p>{BUSINESS_REG_NO}</p>
+                <p>{BUSINESS_ADDRESS}</p>
+                <p>{BUSINESS_CUSTOMER_CENTER} / 카카오톡 채널</p>
                 <p>{KAKAO_SUPPORT_HOURS}</p>
               </div>
             </div>

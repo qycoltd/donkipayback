@@ -8,6 +8,11 @@ import {
 } from "lucide-react";
 import CouponImage from "../components/CouponImage";
 import {
+  BUSINESS_ADDRESS,
+  BUSINESS_CEO,
+  BUSINESS_CUSTOMER_CENTER,
+  BUSINESS_NAME,
+  BUSINESS_REG_NO,
   COUPON_ONLY_PAYBACK_NOTE,
   DONKI_COUPON_URL,
   KAKAO_SUPPORT_HOURS,
@@ -457,12 +462,18 @@ export default function CouponsPage() {
                     </span>
                     {item.tileBenefits ? (
                       <span className="mt-0.5 flex flex-col gap-0.5">
-                        {item.tileBenefits.map((benefit) => (
-                          <span
-                            key={benefit}
-                            className={`block text-[16px] font-extrabold leading-snug break-keep ${item.accent.pillText}`}
-                          >
-                            {benefit}
+                        {item.tileBenefits.map((benefit, index) => (
+                          <span key={benefit}>
+                            <span
+                              className={`block text-[16px] font-extrabold leading-snug break-keep ${item.accent.pillText}`}
+                            >
+                              {benefit}
+                            </span>
+                            {index === 0 && item.tileNote ? (
+                              <span className="mt-0.5 block text-[16px] font-bold leading-snug text-[#111827] break-keep">
+                                {item.tileNote}
+                              </span>
+                            ) : null}
                           </span>
                         ))}
                       </span>
@@ -502,10 +513,11 @@ export default function CouponsPage() {
 
         <footer className="mt-6 border-t border-[#D1D5DB] pt-4 text-[15px] font-semibold leading-relaxed text-[#111827] break-keep">
           <p className="text-[16px] font-extrabold text-[#111827]">사업자 정보</p>
-          <p className="mt-1.5">주식회사 큐와이</p>
-          <p>대표: CUI HU (최호)</p>
-          <p>사업자등록번호: 379-85-02459</p>
-          <p>고객센터: 1544-9687 / 카카오톡 채널</p>
+          <p className="mt-1.5">{BUSINESS_NAME}</p>
+          <p>{BUSINESS_CEO}</p>
+          <p>{BUSINESS_REG_NO}</p>
+          <p>{BUSINESS_ADDRESS}</p>
+          <p>{BUSINESS_CUSTOMER_CENTER} / 카카오톡 채널</p>
           <p>{KAKAO_SUPPORT_HOURS}</p>
         </footer>
       </main>

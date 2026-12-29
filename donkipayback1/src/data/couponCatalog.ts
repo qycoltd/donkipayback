@@ -21,6 +21,7 @@ export interface CouponCategory {
   storesLabel: string;
   pill: string;
   tileBenefits?: string[];
+  tileNote?: string;
   accent: {
     badge: string;
     pillBg: string;
@@ -37,13 +38,13 @@ export const DUTY_FREE_PAGE_NOTICE =
   "※ 면세 안내(2026.12.20 기준): 이미지 내 '면세 10%'는 매장 내 즉시 차감이 아닌 출국 시 공항 키오스크 면세 환급(세전 5,000엔 이상) 기준으로 적용됩니다.";
 
 export const PAYBACK_SUMMARY =
-  "드럭스토어·에디온 5% / 일부 백화점 2% · 영수증 1장 세전 5,500엔↑ 면세 구매 · 확인 후 영업일 5일 이내 카카오페이 지급";
+  "드럭스토어·에디온 5% / 일부 백화점 페이백 2% · 영수증 1장 세금 포함 5,500엔 이상 면세 구매 · 확인 후 영업일 5일 이내 카카오페이 지급";
 
 const PAYBACK_5 =
-  "페이백: 대상 구매 건 5% · 영수증 1장 세전 5,500엔 이상 면세 구매 · 2026.12.20 기준 · 확인 후 영업일 5일 이내 카카오페이 지급";
+  "페이백: 대상 구매 건 5% · 영수증 1장 세금 포함 5,500엔 이상 면세 구매 · 2026.12.20 기준 · 확인 후 영업일 5일 이내 카카오페이 지급";
 
 const PAYBACK_2 =
-  "페이백: 대상 구매 건 2% · 영수증 1장 세전 5,500엔 이상 면세 구매 · 2026.12.20 기준 · 확인 후 영업일 5일 이내 카카오페이 지급";
+  "페이백: 대상 구매 건 2% · 영수증 1장 세금 포함 5,500엔 이상 면세 구매 · 2026.12.20 기준 · 확인 후 영업일 5일 이내 카카오페이 지급";
 
 export const couponCategories: CouponCategory[] = [
   {
@@ -138,6 +139,8 @@ export const couponCategories: CouponCategory[] = [
       "에디온 쿠폰 5~7% · 페이백 5%",
       "빅카메라 쿠폰 3~7% · 페이백 없음",
     ],
+    tileNote:
+      "쿠폰은 계산대 즉시 할인, 페이백은 영수증 전송 후 확인 후 영업일 5일 이내 별도 지급",
     accent: {
       badge: "bg-[#1D4ED8]",
       pillBg: "bg-[#DBEAFE]",
@@ -184,7 +187,7 @@ export const couponCategories: CouponCategory[] = [
     id: "department",
     name: "백화점",
     storesLabel: "다이마루 · 마쓰자카야 · 킨테츠",
-    pill: "페이백 2%",
+    pill: "일부 백화점 페이백 2%",
     accent: {
       badge: "bg-[#B45309]",
       pillBg: "bg-[#FEF3C7]",
