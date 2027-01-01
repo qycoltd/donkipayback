@@ -44,7 +44,24 @@ export const PAYBACK_5_CONDITIONS =
 export const PAYBACK_2_STORES = "다이마루·마쓰자카야·킨테츠 백화점";
 
 export const PAYBACK_2_EXCEPTIONS =
-  "후쿠오카 다이마루 제외, 마쓰자카야는 나고야점·우에노점만 적용, 명품 부티크 및 일부 층·브랜드 제외(계산 전 직원 확인 필수)";
+  "후쿠오카 다이마루 제외, 마쓰자카야는 나고야점·우에노점만 적용";
+
+export const LUXURY_PAYBACK_HEADING =
+  "명품 브랜드 · 쿠폰 할인 없이 2% 페이백 · 결제 전 바코드 스캔 필수";
+export const LUXURY_PAYBACK_DAIMARU_KINTETSU =
+  "다이마루·킨테츠: 불가리 · 미우미우 · 프라다 · 구찌 · 에르메스 · 까르띠에 · 몽클레르 · 보테가베네타";
+export const LUXURY_PAYBACK_PARCO = "신사이바시 파르코: 에르메스 · 구찌";
+export const LUXURY_PAYBACK_EXCLUSIONS = "제외: 루이비통 · 코치 · 중고 명품";
+export const LUXURY_PAYBACK_CONFIRM =
+  "층·매장별 적용 여부는 결제 전에 확인해 주세요.";
+export const LUXURY_PAYBACK_LINES = [
+  LUXURY_PAYBACK_HEADING,
+  LUXURY_PAYBACK_DAIMARU_KINTETSU,
+  LUXURY_PAYBACK_PARCO,
+  LUXURY_PAYBACK_EXCLUSIONS,
+  LUXURY_PAYBACK_CONFIRM,
+] as const;
+export const LUXURY_PAYBACK_NOTICE = LUXURY_PAYBACK_LINES.join(" ");
 
 export const COUPON_ONLY_STORES = "돈키호테, 빅카메라";
 

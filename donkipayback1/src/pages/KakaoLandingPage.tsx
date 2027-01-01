@@ -11,6 +11,7 @@ import {
   COUPON_ONLY_NOTE,
   DONKI_COUPON_CONDITIONS,
   DUTY_FREE_COPY,
+  LUXURY_PAYBACK_NOTICE,
   PAYBACK_2_EXCEPTIONS,
   PAYBACK_5_CONDITIONS,
   KAKAO_SUPPORT_HOURS,
@@ -54,6 +55,7 @@ const notes = [
   PAYBACK_5_CONDITIONS,
   "다른 쿠폰과 함께 쓸 수 없는 경우가 있어요.",
   `백화점 2% 페이백 예외: ${PAYBACK_2_EXCEPTIONS}`,
+  LUXURY_PAYBACK_NOTICE,
   COUPON_CHECKOUT_NOTE,
 ];
 
@@ -228,6 +230,7 @@ export default function KakaoLandingPage() {
           </p>
           <p className="mt-1.5 text-xs leading-[1.55] font-medium text-[#9a3412] break-keep">
             백화점 2% 페이백 예외: {PAYBACK_2_EXCEPTIONS}
+            <span className="mt-1 block">{LUXURY_PAYBACK_NOTICE}</span>
           </p>
           <p className="mt-1.5 text-xs leading-[1.55] text-[#6b7280] break-keep">
             {DUTY_FREE_COPY}

@@ -5,6 +5,7 @@ import {
   COUPON_ONLY_STORES,
   DONKI_COUPON_CONDITIONS,
   DUTY_FREE_COPY,
+  LUXURY_PAYBACK_LINES,
   PAYBACK_2_EXCEPTIONS,
   PAYBACK_2_STORES,
   PAYBACK_5_CONDITIONS,
@@ -33,6 +34,11 @@ export default function BenefitNotice({ compact = false }: { compact?: boolean }
           <span className="block text-amber-800 font-medium">
             예외: {PAYBACK_2_EXCEPTIONS}
           </span>
+          {LUXURY_PAYBACK_LINES.map((line) => (
+            <span key={line} className="block text-amber-800 font-medium">
+              {line}
+            </span>
+          ))}
         </li>
         <li>
           <strong className="text-gray-900">{COUPON_ONLY_NOTE}</strong>

@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import HomeCouponButtons from './components/HomeCouponButtons';
 import BenefitNotice from './components/BenefitNotice';
-import { BUSINESS_ADDRESS, BUSINESS_CEO, BUSINESS_CUSTOMER_CENTER, BUSINESS_NAME, BUSINESS_REG_NO, KAKAO_SUPPORT_HOURS, PAYOUT_COPY, PAYOUT_TIMING, RECEIPT_CONFIRM_COPY } from './data/benefitCopy';
+import { BUSINESS_ADDRESS, BUSINESS_CEO, BUSINESS_CUSTOMER_CENTER, BUSINESS_NAME, BUSINESS_REG_NO, KAKAO_SUPPORT_HOURS, LUXURY_PAYBACK_NOTICE, PAYOUT_COPY, PAYOUT_TIMING, RECEIPT_CONFIRM_COPY } from './data/benefitCopy';
 
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode, delay?: number }) => (
   <motion.div
@@ -449,7 +449,7 @@ export default function App() {
               <div className="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-6 text-center">
                 <p className="text-gray-400 text-sm break-keep font-medium">
                   * 2026.12.20 기준입니다. 매장별 정책 및 구매 제품 등에 따라 실제 할인 및 페이백이 달라질 수 있습니다.<br className="hidden sm:block" />
-                  백화점 2% 페이백은 후쿠오카 다이마루 제외, 마쓰자카야는 나고야점·우에노점만 적용되며, 명품 부티크 및 일부 층·브랜드는 제외됩니다.
+                  백화점 2% 페이백은 후쿠오카 다이마루 제외, 마쓰자카야는 나고야점·우에노점만 적용됩니다. {LUXURY_PAYBACK_NOTICE}
                 </p>
               </div>
             </FadeIn>
