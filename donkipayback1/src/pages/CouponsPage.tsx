@@ -465,12 +465,12 @@ export default function CouponsPage() {
                         {item.tileBenefits.map((benefit, index) => (
                           <span key={benefit}>
                             <span
-                              className={`block text-[16px] font-extrabold leading-snug break-keep ${item.accent.pillText}`}
+                              className={`block text-[16px] font-extrabold leading-[1.5] break-keep ${item.accent.pillText}`}
                             >
                               {benefit}
                             </span>
                             {index === 0 && item.tileNote ? (
-                              <span className="mt-0.5 block text-[16px] font-bold leading-snug text-[#111827] break-keep">
+                              <span className="mt-0.5 block text-[16px] font-bold leading-[1.5] text-[#111827] break-keep">
                                 {item.tileNote}
                               </span>
                             ) : null}
@@ -478,7 +478,7 @@ export default function CouponsPage() {
                         ))}
                       </span>
                     ) : (
-                      <span className="mt-0.5 block text-[16px] font-bold leading-snug text-[#111827] break-keep">
+                      <span className="mt-0.5 block text-[16px] font-bold leading-[1.5] text-[#111827] break-keep">
                         {item.storesLabel}
                       </span>
                     )}
@@ -511,7 +511,7 @@ export default function CouponsPage() {
           {DUTY_FREE_PAGE_NOTICE}
         </p>
 
-        <footer className="mt-6 border-t border-[#D1D5DB] pt-4 text-[15px] font-semibold leading-relaxed text-[#111827] break-keep">
+        <footer className="mt-6 border-t border-[#D1D5DB] pt-4 text-[16px] font-semibold leading-[1.5] text-[#111827] break-keep">
           <p className="text-[16px] font-extrabold text-[#111827]">사업자 정보</p>
           <p className="mt-1.5">{BUSINESS_NAME}</p>
           <p>{BUSINESS_CEO}</p>
