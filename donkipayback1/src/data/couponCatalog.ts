@@ -1,3 +1,5 @@
+import { LUXURY_PAYBACK_LINES } from "./benefitCopy";
+
 export type CouponCategoryId = "drugstore" | "electronics" | "department";
 
 export type BarcodeFocus = "top" | "middle" | "bottom" | "full";
@@ -213,7 +215,8 @@ export const couponCategories: CouponCategory[] = [
           "계산 전에 쿠폰 바코드를 직원에게 보여 주세요.",
           "할인: 세금 포함 3,000엔 이상 구매 시 5% (쿠폰 이미지 기준).",
           "유효기간: 2027년 8월 31일까지.",
-          "명품 부티크·후쿠오카 다이마루·일부 층/브랜드 제외.",
+          "후쿠오카 다이마루 제외.",
+          ...LUXURY_PAYBACK_LINES,
           PAYBACK_2,
         ],
       },
@@ -234,7 +237,6 @@ export const couponCategories: CouponCategory[] = [
           "할인: 세금 포함 3,000엔 이상 구매 시 5% (쿠폰 이미지 기준).",
           "유효기간: 2027년 8월 31일까지.",
           "마쓰자카야는 나고야점·우에노점만 적용.",
-          "명품 부티크·일부 층/브랜드 제외.",
           PAYBACK_2,
         ],
       },
@@ -253,7 +255,7 @@ export const couponCategories: CouponCategory[] = [
           "계산 전에 쿠폰 코드 Z114-10이 보이는 화면을 직원에게 보여 주세요.",
           "할인: 2,000엔 이상 구매 시 5%.",
           "유효기간: 2027/2/28.",
-          "명품 부티크·일부 층/브랜드 제외.",
+          ...LUXURY_PAYBACK_LINES,
           PAYBACK_2,
         ],
       },
